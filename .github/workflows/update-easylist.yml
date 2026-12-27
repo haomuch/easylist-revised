@@ -69,3 +69,16 @@ jobs:
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  keepalive:
+    # 每次定时运行强制启用本工作流，重置 GitHub 的 60 天不活动计时器（无需额外提交）
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+
+    steps:
+      - name: Re-enable workflow to reset inactivity counter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT --silent "repos/${GITHUB_REPOSITORY}/actions/workflows/update-easylist.yml/enable"
