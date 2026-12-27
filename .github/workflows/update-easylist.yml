@@ -71,8 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   keepalive:
-    # 每次定时运行强制启用本工作流，重置 GitHub 的 60 天不活动计时器（无需额外提交）
-    if: github.event_name == 'schedule'
+    # 每次运行强制启用本工作流，重置 GitHub 的 60 天不活动计时器（无需额外提交）
     runs-on: ubuntu-latest
     permissions:
       actions: write
